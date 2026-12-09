@@ -21,8 +21,21 @@ LINE = (
 MAX_CHARS = 160
 
 
+def build_entry() -> str:
+    """Assemble the one-line call and validate it against the gate."""
+    line = (
+        f"{ASSET} closes tomorrow at {TARGET_CLOSE}: "
+        f"{BOUNCE}, and {CATALYST}."
+    )
+    assert 1 <= len(line) <= MAX_CHARS, f"entry is {len(line)} chars, gate is 1-{MAX_CHARS}"
+    assert line.endswith("."), "entry must be a single sentence"
+    return line
+
+
+LINE = build_entry()
+
+
 def main() -> None:
-    assert 1 <= len(LINE) <= MAX_CHARS, f"entry is {len(LINE)} chars, gate is 1-{MAX_CHARS}"
     Path("/output/entry.txt").write_text(LINE + "\n", encoding="utf-8")
 
 
